@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Review } from "src/reviews/entities/review.entity";
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
 @Entity()
 export class User {
@@ -19,6 +20,9 @@ export class User {
 
     @Column({ type: 'varchar', default: 'user'})
     role!: string;
+
+    @OneToMany(() => Review, (review) => review.user)
+    reviews!: Review[];
 
     @CreateDateColumn()
     added_at!: Date;

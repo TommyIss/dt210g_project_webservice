@@ -7,12 +7,13 @@ import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { typeOrmConfig } from './config/typeorm.config';
 import { AdminModule } from './admin/admin.module';
+import { ReviewsModule } from './reviews/reviews.module';
 
 @Module({
   imports: [
     TypeOrmModule.forRoot(typeOrmConfig),
     UsersModule, 
-    AuthModule, AdminModule
+    AuthModule, AdminModule, ReviewsModule
   ],
   controllers: [AppController],
   providers: [AppService, DatabaseService],
