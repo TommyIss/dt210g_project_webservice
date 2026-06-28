@@ -8,7 +8,7 @@ export class Review {
     id!: number;
 
     @Column()
-    objectId!: number;
+    movieId!: number;
 
     @ManyToOne(() => User, (user) => user.reviews, {onDelete: 'CASCADE'})
     user!: User;

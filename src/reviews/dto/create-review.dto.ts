@@ -11,6 +11,6 @@ export class CreateReviewDto {
     @IsNotEmpty({ message: 'Text får inte vara tomt'})
     text!: string;
 
-    @IsInt({ message: 'ObjectId måste vara ett heltal.'})
-    objectId!: number;
+    @IsInt({ message: 'MovieId måste vara ett heltal.'})
+    movieId!: number;
 }

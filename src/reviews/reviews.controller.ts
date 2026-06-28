@@ -11,18 +11,18 @@ export class ReviewsController {
         private readonly reviewsService: ReviewsService
     ) {}
 
-    @UseGuards(AuthGuard)
+    @UseGuards(AuthGuard('jwt'))
     @Post()
     create(@Body() dto: CreateReviewDto, @Req() req: any) {
         return this.reviewsService.create(dto, req.user);
     }
 
-    @Get(':objectId')
-    findByObjectId(@Param('objectId', ParseIntPipe) objectId) {
-        return this.reviewsService.findByObjectId(objectId);
+    @Get(':movieId')
+    findByMovieId(@Param('movieId', ParseIntPipe) movieId) {
+        return this.reviewsService.findByMovieId(movieId);
     }
 
-    @UseGuards(AuthGuard, AdminOrAuthorGuard)
+    @UseGuards(AuthGuard('jwt'), AdminOrAuthorGuard)
     @Patch(':id')
     update(
         @Param('id', ParseIntPipe) id: number,
@@ -32,9 +32,9 @@ export class ReviewsController {
         return this.reviewsService.update(id, dto, req.user);
     }
 
-    @UseGuards(AuthGuard, AdminOrAuthorGuard)
+    @UseGuards(AuthGuard('jwt'), AdminOrAuthorGuard)
     @Delete(':id')
     remove(@Param('id', ParseIntPipe) id: number, @Req() req: any) {
-        this.reviewsService.remove(id, req.user);
+        return this.reviewsService.remove(id, req.user);
     }
 }
