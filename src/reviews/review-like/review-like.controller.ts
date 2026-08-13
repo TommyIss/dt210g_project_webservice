@@ -10,6 +10,7 @@ export class ReviewLikeController {
     @Post(':id/like')
     like(@Param('id', ParseIntPipe) id: number, @Req() req: any) {
         return this.likeService.likeReview(id, req.user);
+        
     }
 
     @UseGuards(AuthGuard('jwt'))
@@ -17,4 +18,5 @@ export class ReviewLikeController {
     unlike(@Param('id', ParseIntPipe) id: number, @Req() req: any) {
         return this.likeService.unlikeReview(id, req.user);
     }
+    
 }

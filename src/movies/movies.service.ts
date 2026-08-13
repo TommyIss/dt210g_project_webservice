@@ -20,7 +20,7 @@ export class MoviesService {
 
             const likesCount = await this.movieLikeService.countLikes(movieId);
 
-            const likedByUser =user ? await this.movieLikeService.userHasLiked(movieId, user.id): false;
+            const likedByUser = user ? await this.movieLikeService.userHasLiked(movieId, user.id): false;
 
             return {
                 ...movie,

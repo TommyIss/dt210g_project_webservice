@@ -9,7 +9,7 @@ export class MovieLike {
     @Column()
     movieId!: number;
 
-    @ManyToOne(() => User, { onDelete: 'CASCADE'})
+    @ManyToOne(() => User, { eager: true, onDelete: 'CASCADE'})
     user!: User;
 
     @CreateDateColumn()

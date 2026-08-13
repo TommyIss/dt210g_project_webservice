@@ -46,7 +46,7 @@ export class ReviewsService {
             }
             // LikesCount
             for(const review of reviews) {
-                review['likesCounst'] = await this.likeService.countLikes(review.id);
+                review['likesCount'] = await this.likeService.countLikes(review.id);
                 review['likedByUser'] = user ? await this.likeService.userHasLiked(review.id, user?.id): false;
             }
 
@@ -65,10 +65,6 @@ export class ReviewsService {
 
             if(!review) {
                 throw new NotFoundException('Recensionen hittades inte.');
-            }
-
-            if(review.user.id !== user.id) {
-                throw new ForbiddenException('Du kan inte uppdatera någon annans recension.');
             }
 
             Object.assign(review, dto);
@@ -95,10 +91,6 @@ export class ReviewsService {
 
             if(!review) {
                 throw new NotFoundException('Recensionen hittades inte.');
-            }
-
-            if(review.user.id !== user.id) {
-                throw new ForbiddenException('Du kan inte ta bort någon annans recension.');
             }
 
             await this.reviewsRepo.remove(review);

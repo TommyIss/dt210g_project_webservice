@@ -17,9 +17,10 @@ export class ReviewsController {
         return this.reviewsService.create(dto, req.user);
     }
 
+    @UseGuards(AuthGuard('jwt'))
     @Get(':movieId')
-    findByMovieId(@Param('movieId', ParseIntPipe) movieId) {
-        return this.reviewsService.findByMovieId(movieId);
+    findByMovieId(@Param('movieId', ParseIntPipe) movieId, @Req() req: any) {
+        return this.reviewsService.findByMovieId(movieId, req.user);
     }
 
     @UseGuards(AuthGuard('jwt'), AdminOrAuthorGuard)
